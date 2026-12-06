@@ -1,0 +1,53 @@
+version: v0.3
+project:
+  name: Finite-ring CAR support feasibility
+  description: Exact support feasibility for stationary noise in faithful finite-ring fermionic Gaussian states, with a same-support reversible linear realization.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - math-ph
+  - quant-ph
+  msc2020:
+  - 81S22
+  - 47N50
+sources:
+- title: 'Strict support constraints on quantum equilibrium: fermionic interpolation and spin-chain witnesses'
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: C174 v0.3, §2 and §3, Theorem 1.
+  note: Included adopted manuscript, paper/c174_manuscript_v0_3_finaldraft.pdf.
+- title: The operator Fejér–Riesz theorem
+  authors:
+  - Michael A. Dritschel
+  - James Rovnyak
+  type: paper
+  relationship: background
+  note: Classical background for the scalar positive trigonometric factorization used by the manuscript.
+status:
+  scope: All four equivalent statements of Theorem 1, including arbitrary cyclic CAR-local jumps and a linear GNS/KMS-symmetric realization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.36.0, pinned Mathlib, Lake Comparator and NanoDa
+    prompting_notes: AI systems assisted manuscript development and authored Lean proofs under human direction.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization as VanGogh7777.
+fidelity:
+  divergences: The constructor uses a finite family of normalized Gram factor rows. The verified support and modal rates coincide with Theorem 1. The circle proof derives scalar factorization via a Cayley transform.
+review:
+  status: agent-reviewed
+  notes: Independent joined source-fidelity review checked the exact cold-built C174 v0.3 Theorem 1 and its physical and analytic bridges.
+alignment:
+  statements:
+  - source: C174 v0.3, §3, Theorem 1, all four items.
+    lean: C174Headline.same_support_feasibility
+    module: Solution
+    status: proved
